@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_drawer"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:background="#050505"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_margin="10dp">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/deden"
+            android:layout_margin="15dp"/>
+
+
+
+<androidx.appcompat.widget.SearchView
+            android:id="@+id/searchView"
+            android:layout_width="250dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:layout_height="wrap_content"
+            android:background="@drawable/shape_bar"
+            android:queryHint="Search here..." />
+
+</LinearLayout>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="70dp"
+        android:fillViewport="true"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+
+            <com.google.android.material.chip.Chip
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:layout_marginStart="10dp"
+                android:textSize="15sp"
+                android:text="Personal"
+                android:background="@drawable/gradeint"/>
+
+
+            <com.google.android.material.chip.Chip
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:layout_marginStart="10dp"
+                android:textSize="15sp"
+                android:text="Work" />
+
+            <com.google.android.material.chip.Chip
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:textSize="15sp"
+                android:layout_marginStart="10dp"
+                android:text="Edit" />
+
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_personal"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:textSize="15sp"
+                android:layout_marginStart="10dp"
+                android:text="Meeting" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_work"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:textSize="15sp"
+                android:layout_marginStart="10dp"
+                android:text="Schdule" />
+
+            <com.google.android.material.chip.Chip
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:textSize="20sp"
+                android:layout_marginStart="10dp"
+                android:text="Edit" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+
+
+
+    <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_notes"
+        android:layout_marginTop="130dp"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:padding="8dp"
+                android:scrollbars="vertical" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/add_note"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:background="#A1F4FB"
+        android:src="@android:drawable/ic_input_add"/>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:layout_gravity="bottom"
+        android:background="#33FFFFFF"
+        app:layout_anchor="@+id/recycler_notes"
+        app:layout_anchorGravity="bottom|center"
+        app:menu="@menu/bottom_menu" />
+
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
